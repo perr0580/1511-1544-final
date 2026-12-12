@@ -1,0 +1,1615 @@
+/* GLOBAL BOX SIZING */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+/* COLOUR PALETTE */
+:root {
+    --color-primary: #172B3A;
+    --color-secondary: #426B7A;
+    --color-background: #F4F0E8;
+    --color-accent: #D87562;
+    --color-text: #29343A;
+    --color-surface: #FFFFFF;
+}
+
+/* TYPOGRAPHIC BASELINE */
+html {
+    font-size: 100%;
+}
+
+body {
+    margin: 0;
+    background-color: var(--color-background);
+    color: var(--color-text);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+/* TYPOGRAPHY */
+h1,
+h2,
+h3,
+h4 {
+    color: var(--color-primary);
+    font-family: Georgia, "Times New Roman", serif;
+    line-height: 1.2;
+}
+
+h1 {
+    font-size: 2rem;
+}
+
+h2 {
+    font-size: 1.75rem;
+}
+
+h3 {
+    font-size: 1.375rem;
+}
+
+h4 {
+    font-size: 1.125rem;
+}
+
+p {
+    margin-bottom: 1rem;
+}
+
+/* SITE-WIDE IMAGE RULE */
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* HEADER */
+.site-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.5rem;
+    background-color: var(--color-primary);
+    color: var(--color-surface);
+}
+
+/* PERSONAL BRANDING */
+.site-branding {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.site-branding a {
+    color: var(--color-surface);
+    text-decoration: none;
+}
+
+.site-branding a:hover {
+    color: var(--color-accent);
+}
+
+.site-branding a:focus-visible {
+    outline: 3px solid var(--color-surface);
+    outline-offset: 4px;
+}
+
+/* SKIP TO MAIN CONTENT LINK */
+.skip-link {
+    display: inline-block;
+    padding: 0.75rem 1rem;
+    background-color: var(--color-primary);
+    color: var(--color-surface);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 0.875rem;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+/* HOVER EFFECT */
+.skip-link:hover {
+    background-color: var(--color-secondary);
+    color: var(--color-surface);
+    text-decoration: underline;
+}
+
+/* KEYBOARD FOCUS */
+.skip-link:focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 3px;
+}
+
+/* MAIN NAVIGATION */
+.main-navigation {
+    width: 100%;
+}
+
+.main-navigation ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.main-navigation > ul {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* NAVIGATION LINKS */
+.main-navigation a {
+    display: block;
+    padding: 0.5rem 0.75rem;
+    color: var(--color-surface);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 1rem;
+    text-decoration: none;
+}
+
+.main-navigation a:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--color-accent);
+    text-decoration-thickness: 0.15rem;
+    text-underline-offset: 0.3rem;
+}
+
+/* PROJECTS SUBMENU */
+.main-navigation > ul > li > ul {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-left: 1rem;
+}
+
+.main-navigation > ul > li > ul a {
+    font-size: 0.875rem;
+}
+
+/* KEYBOARD FOCUS */
+.main-navigation a:focus-visible {
+    outline: 3px solid var(--color-surface);
+    outline-offset: 3px;
+}
+
+/* WIDER SCREENS */
+@media (min-width: 48rem) {
+
+    .site-header {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .main-navigation {
+        width: auto;
+    }
+
+    .main-navigation > ul {
+        flex-direction: row;
+        justify-content: flex-end;
+        gap: 0.5rem;
+    }
+
+    /* PROJECTS DROPDOWN */
+    .main-navigation > ul > li {
+        position: relative;
+    }
+
+    .main-navigation > ul > li > ul {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        z-index: 10;
+        min-width: 13rem;
+        align-items: flex-start;
+        padding: 0.5rem;
+        background-color: var(--color-primary);
+    }
+
+    .main-navigation > ul > li:hover > ul,
+    .main-navigation > ul > li:focus-within > ul {
+        display: flex;
+    }
+
+}
+
+/* MAIN CONTENT */
+.home-main {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    width: min(100% - 2rem, 75rem);
+    margin: 0 auto;
+    padding: 2rem 0;
+}
+
+/* HERO SECTION */
+.hero-section {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    align-items: center;
+}
+
+/* SECTION SPACING */
+.work-section,
+.connect-section {
+    padding: 2rem 0;
+}
+
+/* SECTION HEADINGS */
+.work-section h2,
+.connect-section h2 {
+    margin-bottom: 1rem;
+}
+
+/* PROJECT GRID */
+.project-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+/* PROJECT CARDS */
+.project-card {
+    padding: 1.5rem;
+    background-color: var(--color-surface);
+    border-radius: 0.5rem;
+}
+
+/* PROJECT CARD IMAGES */
+.project-card img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 0.25rem;
+}
+
+/* PROJECT CARD HEADINGS */
+.project-card h3 {
+    margin-top: 1rem;
+}
+
+/* LINKS */
+.home-main a {
+    color: var(--color-secondary);
+    font-weight: bold;
+}
+
+.home-main a:hover {
+    color: var(--color-primary);
+}
+
+/* TABLET AND DESKTOP */
+@media (min-width: 48rem) {
+
+    .home-main {
+        gap: 4rem;
+        padding: 3rem 0;
+    }
+
+    /* TWO-COLUMN HERO */
+    .hero-section {
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 3rem;
+    }
+
+    /* PROJECT CARDS IN A ROW */
+    .project-grid {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .project-card {
+        flex: 1 1 calc(50% - 1.5rem);
+    }
+
+}
+
+/* FOOTER */
+.site-footer {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: 2rem 1.5rem;
+    background-color: var(--color-primary);
+    color: var(--color-surface);
+}
+
+/* FOOTER NAVIGATION */
+.footer-navigation ul {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.footer-navigation a {
+    color: var(--color-surface);
+    font-size: 0.875rem;
+    text-decoration: none;
+}
+
+.footer-navigation a:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--color-accent);
+    text-underline-offset: 0.25rem;
+}
+
+/* SOCIAL MEDIA LINKS */
+.footer-social p {
+    margin-bottom: 0.5rem;
+    font-weight: bold;
+}
+
+.footer-social a {
+    color: var(--color-surface);
+    text-decoration: none;
+}
+
+.footer-social a:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--color-accent);
+}
+
+/* COPYRIGHT */
+.footer-copyright {
+    margin: 0;
+    padding-top: 1rem;
+    border-top: 1px solid var(--color-secondary);
+    font-size: 0.875rem;
+}
+
+/* KEYBOARD FOCUS */
+.site-footer a:focus-visible {
+    outline: 3px solid var(--color-surface);
+    outline-offset: 4px;
+}
+
+/* WIDER SCREENS */
+@media (min-width: 48rem) {
+
+    .site-footer {
+        padding: 3rem;
+    }
+
+    .footer-navigation ul {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 1rem 1.5rem;
+    }
+
+}
+
+/* ABOUT ME PAGE */
+.about-main {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    width: min(100% - 2rem, 75rem);
+    margin: 0 auto;
+    padding: 2rem 0;
+}
+
+/* ABOUT ME SECTIONS */
+.about-main > section {
+    padding: 1.5rem 0;
+}
+
+/* TABLET AND DESKTOP */
+@media (min-width: 48rem) {
+    .about-main {
+        gap: 3rem;
+        padding: 3rem 0;
+    }
+
+    .about-main > section {
+        padding: 2rem 0;
+    }
+}
+
+/* ABOUT ME INTRODUCTION */
+.about-intro {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    align-items: center;
+}
+
+/* INTRODUCTION HEADING */
+.about-intro h1 {
+    margin: 0;
+}
+
+/* INTRODUCTORY TEXT */
+.about-intro-text {
+    max-width: 40rem;
+}
+
+/* PROFILE PHOTOGRAPH */
+.about-photo img {
+    display: block;
+    width: 100%;
+    max-width: 25rem;
+    height: auto;
+    margin: 0 auto;
+    border-radius: 0.5rem;
+}
+
+/* ABOUT ME INTRODUCTION — DESKTOP */
+.about-intro {
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 3rem;
+}
+
+.about-intro h1 {
+    grid-column: 1 / -1;
+}
+
+.about-photo img {
+    max-width: 100%;
+}
+
+/* EDUCATION AND BACKGROUND */
+.about-education > h2 {
+    margin-bottom: 1.5rem;
+}
+
+.about-education article {
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    background-color: var(--color-surface);
+    border-left: 4px solid var(--color-accent);
+    border-radius: 0.5rem;
+}
+
+.about-education article h3 {
+    margin-top: 0;
+    margin-bottom: 0.75rem;
+}
+
+.about-education article p {
+    margin-bottom: 0;
+}
+
+/* CREATIVE INTERESTS */
+.about-interests > h2 {
+    margin-bottom: 1rem;
+}
+
+.about-interests > p {
+    max-width: 55rem;
+}
+
+/* CREATIVE INTERESTS LIST */
+.about-interests ul {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin: 1.5rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.about-interests li {
+    padding: 0.75rem 1rem;
+    background-color: var(--color-surface);
+    border-radius: 0.375rem;
+    border-left: 3px solid var(--color-secondary);
+}
+
+/* GOALS AND CREATIVE VISION */
+.about-main > .about-goals {
+    padding: 2rem;
+    background-color: var(--color-surface);
+    border-radius: 0.5rem;
+}
+
+.about-goals h2 {
+    margin-top: 0;
+    margin-bottom: 1rem;
+}
+
+.about-goals p {
+    max-width: 55rem;
+}
+
+/* EXPLORE MY WORK */
+.about-main > .about-projects {
+    padding: 2rem;
+    background-color: var(--color-primary);
+    color: var(--color-surface);
+    border-radius: 0.5rem;
+}
+
+.about-projects h2 {
+    margin-top: 0;
+    color: var(--color-surface);
+}
+
+.about-projects p {
+    max-width: 45rem;
+}
+
+/* VIEW MY PROJECTS LINK */
+.about-projects a {
+    display: inline-block;
+    margin-top: 0.5rem;
+    padding: 0.75rem 1.25rem;
+    background-color: var(--color-surface);
+    color: var(--color-primary);
+    font-weight: bold;
+    text-decoration: none;
+    border-radius: 0.375rem;
+}
+
+.about-projects a:hover {
+    background-color: var(--color-accent);
+    color: var(--color-primary);
+}
+
+.about-projects a:focus-visible {
+    outline: 3px solid var(--color-surface);
+    outline-offset: 4px;
+}
+
+/* ABOUT ME PAGE — DESKTOP ADJUSTMENTS */
+@media (min-width: 48rem) {
+
+    /* EDUCATION CARDS */
+    .about-education {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+    }
+
+    .about-education > h2 {
+        grid-column: 1 / -1;
+    }
+
+    .about-education article {
+        margin-bottom: 0;
+    }
+
+    /* CREATIVE INTERESTS */
+    .about-interests ul {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .about-interests li {
+        flex: 1 1 calc(50% - 0.75rem);
+    }
+
+    /* GOALS AND CREATIVE VISION */
+    .about-main > .about-goals {
+        padding: 2.5rem;
+    }
+    
+    /* EXPLORE MY WORK */
+    .about-main > .about-projects {
+        padding: 3rem;
+    }
+}
+
+/* PROJECTS PAGE */
+.projects-main {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    width: min(100% - 2rem, 75rem);
+    margin: 0 auto;
+    padding: 2rem 0;
+}
+
+/* PROJECTS INTRODUCTION */
+.projects-intro h1 {
+    margin-top: 0;
+    margin-bottom: 1rem;
+}
+
+.projects-intro p {
+    max-width: 55rem;
+}
+
+/* PROJECT CATEGORY COLLECTION */
+.project-categories {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+}
+
+.project-categories > h2 {
+    margin-bottom: 0;
+}
+
+.project-categories > p {
+    max-width: 55rem;
+}
+
+/* PROJECT CATEGORY CARDS */
+.project-category-card {
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem;
+    background-color: var(--color-surface);
+    border-radius: 0.5rem;
+    border-top: 4px solid var(--color-accent);
+}
+
+.project-category-card h3 {
+    margin-top: 0;
+    margin-bottom: 1rem;
+}
+
+/* PROJECT CARD IMAGES */
+.project-card-image {
+    margin-bottom: 1rem;
+}
+
+.project-card-image img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 0.375rem;
+}
+
+/* PROJECT CARD DESCRIPTIONS */
+.project-category-card p {
+    margin-bottom: 1.5rem;
+}
+
+/* PROJECT CATEGORY LINKS */
+.project-category-card a {
+    display: inline-block;
+    align-self: flex-start;
+    margin-top: auto;
+    padding: 0.75rem 1rem;
+    background-color: var(--color-primary);
+    color: var(--color-surface);
+    font-weight: bold;
+    text-decoration: none;
+    border-radius: 0.375rem;
+}
+
+.project-category-card a:hover {
+    background-color: var(--color-secondary);
+    color: var(--color-surface);
+}
+
+.project-category-card a:focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 3px;
+}
+
+/* CONTACT CALL TO ACTION */
+.projects-contact {
+    padding: 2rem;
+    background-color: var(--color-primary);
+    color: var(--color-surface);
+    border-radius: 0.5rem;
+}
+
+.projects-contact h2 {
+    margin-top: 0;
+    color: var(--color-surface);
+}
+
+.projects-contact p {
+    max-width: 45rem;
+}
+
+/* GET IN TOUCH LINK */
+.projects-contact a {
+    display: inline-block;
+    margin-top: 0.5rem;
+    padding: 0.75rem 1.25rem;
+    background-color: var(--color-surface);
+    color: var(--color-primary);
+    font-weight: bold;
+    text-decoration: none;
+    border-radius: 0.375rem;
+}
+
+.projects-contact a:hover {
+    background-color: var(--color-accent);
+    color: var(--color-primary);
+}
+
+.projects-contact a:focus-visible {
+    outline: 3px solid var(--color-surface);
+    outline-offset: 4px;
+}
+
+/* PROJECTS PAGE — DESKTOP ADJUSTMENTS */
+@media (min-width: 48rem) {
+
+    /* OVERALL LAYOUT */
+    .projects-main {
+        gap: 3rem;
+        padding: 3rem 0;
+    }
+
+    /* PROJECT CATEGORY GRID */
+    .project-categories {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2rem;
+    }
+
+    .project-categories > h2,
+    .project-categories > p {
+        grid-column: 1 / -1;
+    }
+
+    /* PROJECT CATEGORY CARDS */
+    .project-category-card {
+        padding: 1.75rem;
+    }
+
+    /* CONTACT CALL TO ACTION */
+    .projects-contact {
+        padding: 3rem;
+    }
+}
+
+/* TV AND BROADCASTING PAGE */
+.broadcasting-main {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    width: min(100% - 2rem, 75rem);
+    margin: 0 auto;
+    padding: 2rem 0;
+}
+
+/* BROADCASTING INTRODUCTION */
+.broadcasting-intro h1 {
+    margin-top: 0;
+    margin-bottom: 1rem;
+}
+
+.broadcasting-intro p {
+    max-width: 55rem;
+}
+
+/* BROADCASTING PROJECT SHOWCASE */
+.broadcasting-projects {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+}
+
+.broadcasting-projects > h2 {
+    margin-bottom: 0;
+}
+
+.broadcasting-projects > p {
+    max-width: 55rem;
+}
+
+/* BROADCASTING PROJECT CARDS */
+.broadcasting-card {
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem;
+    background-color: var(--color-surface);
+    border-radius: 0.5rem;
+    border-top: 4px solid var(--color-accent);
+}
+
+.broadcasting-card h3 {
+    margin-top: 0;
+    margin-bottom: 1rem;
+}
+
+/* PROJECT IMAGES */
+.broadcasting-card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    margin-bottom: 1rem;
+    border-radius: 0.375rem;
+}
+
+/* PROJECT DESCRIPTIONS */
+.broadcasting-card p {
+    margin-bottom: 1rem;
+}
+
+/* PROJECT DETAILS */
+.broadcasting-card h4 {
+    margin-bottom: 0.5rem;
+}
+
+.broadcasting-card ul {
+    margin-top: 0;
+    padding-left: 1.25rem;
+}
+
+.broadcasting-card li {
+    margin-bottom: 0.5rem;
+}
+
+/* BROADCASTING CONTACT SECTION */
+.broadcasting-contact {
+    padding: 2rem;
+    background-color: var(--color-primary);
+    color: var(--color-surface);
+    border-radius: 0.5rem;
+}
+
+.broadcasting-contact h2 {
+    margin-top: 0;
+    color: var(--color-surface);
+}
+
+.broadcasting-contact p {
+    max-width: 45rem;
+}
+
+/* GET IN TOUCH LINK */
+.broadcasting-contact a {
+    display: inline-block;
+    margin-top: 0.5rem;
+    padding: 0.75rem 1.25rem;
+    background-color: var(--color-surface);
+    color: var(--color-primary);
+    font-weight: bold;
+    text-decoration: none;
+    border-radius: 0.375rem;
+}
+
+.broadcasting-contact a:hover {
+    background-color: var(--color-accent);
+    color: var(--color-primary);
+}
+
+.broadcasting-contact a:focus-visible {
+    outline: 3px solid var(--color-surface);
+    outline-offset: 4px;
+}
+
+/* TV AND BROADCASTING — DESKTOP ADJUSTMENTS */
+@media (min-width: 48rem) {
+
+    /* OVERALL PAGE LAYOUT */
+    .broadcasting-main {
+        gap: 3rem;
+        padding: 3rem 0;
+    }
+
+    /* PROJECT SHOWCASE */
+    .broadcasting-projects {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2rem;
+    }
+
+    .broadcasting-projects > h2,
+    .broadcasting-projects > p {
+        grid-column: 1 / -1;
+    }
+
+    /* THIRD PROJECT CARD */
+    .broadcasting-card:last-child {
+        grid-column: 1 / -1;
+        width: 100%;
+        max-width: 38rem;
+        justify-self: center;
+    }
+
+    /* PROJECT CARD SPACING */
+    .broadcasting-card {
+        padding: 1.75rem;
+    }
+
+    /* CONTACT SECTION */
+    .broadcasting-contact {
+        padding: 3rem;
+    }
+}
+
+
+/* VIDEO & FILM PAGE */
+
+/* MAIN PAGE LAYOUT */
+.video-film-main {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    width: min(100% - 2rem, 75rem);
+    margin: 0 auto;
+    padding: 2rem 0;
+}
+
+/* PAGE INTRODUCTION */
+.video-film-intro h1 {
+    margin-top: 0;
+    margin-bottom: 1rem;
+}
+
+.video-film-intro p {
+    max-width: 55rem;
+}
+
+/* PROJECT SHOWCASE */
+.video-film-projects {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+}
+
+.video-film-projects > h2 {
+    margin-bottom: 0;
+}
+
+.video-film-projects > p {
+    max-width: 55rem;
+}
+
+/* INDIVIDUAL PROJECT CARDS */
+.video-film-card {
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem;
+    background-color: var(--color-surface);
+    border-radius: 0.5rem;
+    border-top: 4px solid var(--color-accent);
+}
+
+.video-film-card h3 {
+    margin-top: 0;
+    margin-bottom: 1rem;
+}
+
+.video-film-card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    margin-bottom: 1rem;
+    border-radius: 0.375rem;
+}
+
+.video-film-card p {
+    margin-bottom: 1rem;
+}
+
+.video-film-card h4 {
+    margin-bottom: 0.5rem;
+}
+
+.video-film-card ul {
+    margin-top: 0;
+    padding-left: 1.25rem;
+}
+
+.video-film-card li {
+    margin-bottom: 0.5rem;
+}
+
+/* CONTACT SECTION */
+.video-film-contact {
+    padding: 2rem;
+    background-color: var(--color-primary);
+    color: var(--color-surface);
+    border-radius: 0.5rem;
+}
+
+.video-film-contact h2 {
+    margin-top: 0;
+    color: var(--color-surface);
+}
+
+.video-film-contact p {
+    max-width: 45rem;
+}
+
+.video-film-contact a {
+    display: inline-block;
+    margin-top: 0.5rem;
+    padding: 0.75rem 1.25rem;
+    background-color: var(--color-surface);
+    color: var(--color-primary);
+    font-weight: bold;
+    text-decoration: none;
+    border-radius: 0.375rem;
+}
+
+.video-film-contact a:hover {
+    background-color: var(--color-accent);
+    color: var(--color-primary);
+}
+
+.video-film-contact a:focus-visible {
+    outline: 3px solid var(--color-surface);
+    outline-offset: 4px;
+}
+
+/* DESKTOP LAYOUT */
+@media (min-width: 48rem) {
+
+    .video-film-main {
+        gap: 3rem;
+        padding: 3rem 0;
+    }
+
+    .video-film-projects {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2rem;
+    }
+
+    .video-film-projects > h2,
+    .video-film-projects > p {
+        grid-column: 1 / -1;
+    }
+
+    .video-film-card:last-child {
+        grid-column: 1 / -1;
+        width: 100%;
+        max-width: 38rem;
+        justify-self: center;
+    }
+
+    .video-film-card {
+        padding: 1.75rem;
+    }
+
+    .video-film-contact {
+        padding: 3rem;
+    }
+}
+
+
+/* DIGITAL & SOCIAL MEDIA PAGE */
+
+/* MAIN PAGE LAYOUT */
+.digital-media-main {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    width: min(100% - 2rem, 75rem);
+    margin: 0 auto;
+    padding: 2rem 0;
+}
+
+/* PAGE INTRODUCTION */
+.digital-media-intro h1 {
+    margin-top: 0;
+    margin-bottom: 1rem;
+}
+
+.digital-media-intro p {
+    max-width: 55rem;
+}
+
+/* PROJECT SHOWCASE */
+.digital-media-projects {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+}
+
+.digital-media-projects > h2 {
+    margin-bottom: 0;
+}
+
+.digital-media-projects > p {
+    max-width: 55rem;
+}
+
+/* INDIVIDUAL PROJECT CARDS */
+.digital-media-card {
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem;
+    background-color: var(--color-surface);
+    border-radius: 0.5rem;
+    border-top: 4px solid var(--color-accent);
+}
+
+.digital-media-card h3 {
+    margin-top: 0;
+    margin-bottom: 1rem;
+}
+
+.digital-media-card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    margin-bottom: 1rem;
+    border-radius: 0.375rem;
+}
+
+.digital-media-card p {
+    margin-bottom: 1rem;
+}
+
+.digital-media-card h4 {
+    margin-bottom: 0.5rem;
+}
+
+.digital-media-card ul {
+    margin-top: 0;
+    padding-left: 1.25rem;
+}
+
+.digital-media-card li {
+    margin-bottom: 0.5rem;
+}
+
+/* CONTACT SECTION */
+.digital-media-contact {
+    padding: 2rem;
+    background-color: var(--color-primary);
+    color: var(--color-surface);
+    border-radius: 0.5rem;
+}
+
+.digital-media-contact h2 {
+    margin-top: 0;
+    color: var(--color-surface);
+}
+
+.digital-media-contact p {
+    max-width: 45rem;
+}
+
+.digital-media-contact a {
+    display: inline-block;
+    margin-top: 0.5rem;
+    padding: 0.75rem 1.25rem;
+    background-color: var(--color-surface);
+    color: var(--color-primary);
+    font-weight: bold;
+    text-decoration: none;
+    border-radius: 0.375rem;
+}
+
+.digital-media-contact a:hover {
+    background-color: var(--color-accent);
+    color: var(--color-primary);
+}
+
+.digital-media-contact a:focus-visible {
+    outline: 3px solid var(--color-surface);
+    outline-offset: 4px;
+}
+
+/* DESKTOP LAYOUT */
+@media (min-width: 48rem) {
+
+    .digital-media-main {
+        gap: 3rem;
+        padding: 3rem 0;
+    }
+
+    .digital-media-projects {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2rem;
+    }
+
+    .digital-media-projects > h2,
+    .digital-media-projects > p {
+        grid-column: 1 / -1;
+    }
+
+    .digital-media-card:last-child {
+        grid-column: 1 / -1;
+        width: 100%;
+        max-width: 38rem;
+        justify-self: center;
+    }
+
+    .digital-media-card {
+        padding: 1.75rem;
+    }
+
+    .digital-media-contact {
+        padding: 3rem;
+    }
+}
+
+
+/* INTERACTIVE MEDIA PAGE */
+
+/* MAIN PAGE LAYOUT */
+.interactive-media-main {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    width: min(100% - 2rem, 75rem);
+    margin: 0 auto;
+    padding: 2rem 0;
+}
+
+/* PAGE INTRODUCTION */
+.interactive-media-intro h1 {
+    margin-top: 0;
+    margin-bottom: 1rem;
+}
+
+.interactive-media-intro p {
+    max-width: 55rem;
+}
+
+/* PROJECT SHOWCASE */
+.interactive-media-projects {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+}
+
+.interactive-media-projects > h2 {
+    margin-bottom: 0;
+}
+
+.interactive-media-projects > p {
+    max-width: 55rem;
+}
+
+/* INDIVIDUAL PROJECT CARDS */
+.interactive-media-card {
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem;
+    background-color: var(--color-surface);
+    border-radius: 0.5rem;
+    border-top: 4px solid var(--color-accent);
+}
+
+.interactive-media-card h3 {
+    margin-top: 0;
+    margin-bottom: 1rem;
+}
+
+.interactive-media-card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    margin-bottom: 1rem;
+    border-radius: 0.375rem;
+}
+
+.interactive-media-card p {
+    margin-bottom: 1rem;
+}
+
+.interactive-media-card h4 {
+    margin-bottom: 0.5rem;
+}
+
+.interactive-media-card ul {
+    margin-top: 0;
+    padding-left: 1.25rem;
+}
+
+.interactive-media-card li {
+    margin-bottom: 0.5rem;
+}
+
+/* CONTACT SECTION */
+.interactive-media-contact {
+    padding: 2rem;
+    background-color: var(--color-primary);
+    color: var(--color-surface);
+    border-radius: 0.5rem;
+}
+
+.interactive-media-contact h2 {
+    margin-top: 0;
+    color: var(--color-surface);
+}
+
+.interactive-media-contact p {
+    max-width: 45rem;
+}
+
+.interactive-media-contact a {
+    display: inline-block;
+    margin-top: 0.5rem;
+    padding: 0.75rem 1.25rem;
+    background-color: var(--color-surface);
+    color: var(--color-primary);
+    font-weight: bold;
+    text-decoration: none;
+    border-radius: 0.375rem;
+}
+
+.interactive-media-contact a:hover {
+    background-color: var(--color-accent);
+    color: var(--color-primary);
+}
+
+.interactive-media-contact a:focus-visible {
+    outline: 3px solid var(--color-surface);
+    outline-offset: 4px;
+}
+
+/* DESKTOP LAYOUT */
+@media (min-width: 48rem) {
+
+    .interactive-media-main {
+        gap: 3rem;
+        padding: 3rem 0;
+    }
+
+    .interactive-media-projects {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2rem;
+    }
+
+    .interactive-media-projects > h2,
+    .interactive-media-projects > p {
+        grid-column: 1 / -1;
+    }
+
+    .interactive-media-card:last-child {
+        grid-column: 1 / -1;
+        width: 100%;
+        max-width: 38rem;
+        justify-self: center;
+    }
+
+    .interactive-media-card {
+        padding: 1.75rem;
+    }
+
+    .interactive-media-contact {
+        padding: 3rem;
+    }
+}
+
+
+/* CONTACT PAGE */
+
+/* MAIN PAGE LAYOUT */
+.contact-main {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    width: min(100% - 2rem, 75rem);
+    margin: 0 auto;
+    padding: 2rem 0;
+}
+
+/* CONTACT FORM SECTION */
+.contact-form-section {
+    width: 100%;
+    max-width: 48rem;
+    margin: 0 auto;
+    padding: 1.5rem;
+    background-color: var(--color-surface);
+    border-radius: 0.5rem;
+}
+
+.contact-form-section h1 {
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+}
+
+/* CONTACT FORM */
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+/* FORM GROUPS */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.form-group label {
+    color: var(--color-primary);
+    font-weight: bold;
+}
+
+/* FORM INPUTS */
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid var(--color-secondary);
+    border-radius: 0.375rem;
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 1rem;
+}
+
+.contact-form textarea {
+    min-height: 9rem;
+    resize: vertical;
+}
+
+/* FORM FIELD FOCUS */
+.contact-form input:focus-visible,
+.contact-form select:focus-visible,
+.contact-form textarea:focus-visible {
+    outline: 3px solid var(--color-secondary);
+    outline-offset: 2px;
+}
+
+/* PREFERRED CONTACT METHOD */
+.contact-preference {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin: 0;
+    padding: 1rem;
+    border: 1px solid var(--color-secondary);
+    border-radius: 0.375rem;
+}
+
+.contact-preference legend {
+    padding: 0 0.5rem;
+    color: var(--color-primary);
+    font-weight: bold;
+}
+
+.contact-preference div {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.contact-preference input {
+    width: auto;
+    accent-color: var(--color-secondary);
+}
+
+/* SUBMIT BUTTON */
+.contact-form button {
+    align-self: flex-start;
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 0.375rem;
+    background-color: var(--color-primary);
+    color: var(--color-surface);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.contact-form button:hover {
+    background-color: var(--color-secondary);
+}
+
+.contact-form button:focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 3px;
+}
+
+/* CONTACT INQUIRY GUIDE */
+.inquiry-guide h2 {
+    margin-top: 0;
+    margin-bottom: 1rem;
+}
+
+.inquiry-guide caption {
+    margin-bottom: 1rem;
+    color: var(--color-text);
+    font-size: 0.875rem;
+    text-align: left;
+}
+
+
+/* RESPONSIVE INQUIRY TABLE */
+
+.contact-table-wrapper {
+    width: 100%;
+}
+
+/* TABLE DEFAULT */
+.inquiry-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--color-surface);
+}
+
+.inquiry-table th,
+.inquiry-table td {
+    padding: 1rem;
+    border: 1px solid var(--color-secondary);
+    text-align: left;
+    vertical-align: top;
+}
+
+.inquiry-table thead th {
+    background-color: var(--color-primary);
+    color: var(--color-surface);
+}
+
+.inquiry-table tbody th {
+    color: var(--color-primary);
+    background-color: var(--color-background);
+}
+
+.inquiry-table tbody tr:nth-child(even) td {
+    background-color: var(--color-background);
+}
+
+.inquiry-table tfoot td {
+    background-color: var(--color-primary);
+    color: var(--color-surface);
+    font-weight: bold;
+}
+
+/* MOBILE TABLE LAYOUT */
+@media (max-width: 47.99rem) {
+
+    .inquiry-table,
+    .inquiry-table tbody,
+    .inquiry-table tr,
+    .inquiry-table th,
+    .inquiry-table td {
+        display: block;
+        width: 100%;
+    }
+
+    .inquiry-table thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+    }
+
+    .inquiry-table tbody tr {
+        margin-bottom: 1.25rem;
+        border: 1px solid var(--color-secondary);
+        border-radius: 0.375rem;
+        overflow: hidden;
+    }
+
+    .inquiry-table tbody th {
+        padding: 1rem;
+        background-color: var(--color-primary);
+        color: var(--color-surface);
+    }
+
+    .inquiry-table tbody td {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 0.375rem;
+        padding: 1rem;
+    }
+
+    .inquiry-table tbody td::before {
+        content: attr(data-label);
+        color: var(--color-primary);
+        font-weight: bold;
+    }
+
+    .inquiry-table tfoot td {
+        padding: 1rem;
+    }
+}
+
+/* DESKTOP TABLE LAYOUT */
+@media (min-width: 48rem) {
+
+    .inquiry-table th,
+    .inquiry-table td {
+        padding: 1.25rem;
+    }
+}
