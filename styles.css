@@ -1790,6 +1790,44 @@ img.about-photo {
 
 }
 
+/* PROJECTS PAGE LAYOUT FIX */
+
+.projects-main .project-categories {
+    display: block;
+}
+
+.projects-main .project-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-md);
+}
+
+.project-category-card {
+    min-width: 0;
+    height: 100%;
+}
+
+.project-card-image {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border-radius: var(--radius-sm);
+    margin-bottom: var(--space-sm);
+}
+
+.project-card-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    margin: 0;
+}
+
+@media (min-width: 48rem) {
+    .projects-main .project-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
 
 /* ==================================================
    20. REDUCED MOTION
