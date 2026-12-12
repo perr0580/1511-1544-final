@@ -1,41 +1,56 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contact Me</title>
+
+    <title>Contact | Daphnee Perron</title>
+
+    <meta name="description" content="Contact Daphnee Perron to discuss creative collaborations, video production, filmmaking, digital content creation, interactive media, and professional opportunities.">
+
+    <link rel="canonical" href="https://perr0580.github.io/1511-1544-final/contact.html">
     <link rel="stylesheet" href="styles.css">
 </head>
 
-
 <body>
 
-     <!-- SKIP LINK -->
+    <!-- SKIP LINK -->
     <a href="#main-content" class="skip-link">Skip to main content</a>
 
 
     <!-- HEADER -->
     <header class="site-header">
 
-        <!-- Personal branding / name -->
         <div class="site-branding">
             <a href="index.html">Daphnee Perron</a>
         </div>
 
-        <!-- Main navigation -->
+        <!-- MAIN NAVIGATION -->
         <nav class="main-navigation" aria-label="Main navigation">
             <ul>
-                <li><a href="index.html">Home</a></li>
-                <li><a href="about.html">About Me</a></li>
-                <li><a href="projects.html">Projects</a>
-                    <!-- PROJECT CATEGORY PAGES -->
-                    <ul><li><a href="tv-broadcasting.html">TV & Broadcasting</a></li>
-                        <li><a href="video-film.html">Video & Film</a></li>
-                        <li><a href="digital-social-media.html">Digital & Social Media</a></li>
+                <li>
+                    <a href="index.html">Home</a>
+                </li>
+
+                <li>
+                    <a href="about.html">About Me</a>
+                </li>
+
+                <li>
+                    <a href="projects.html">Projects</a>
+
+                    <ul>
+                        <li><a href="tv-broadcasting.html">TV &amp; Broadcasting</a></li>
+                        <li><a href="video-film.html">Video &amp; Film</a></li>
+                        <li><a href="digital-social-media.html">Digital &amp; Social Media</a></li>
                         <li><a href="interactive-media.html">Interactive Media</a></li>
                     </ul>
                 </li>
-                <li><a href="contact.html" aria-current="page">Contact</a></li>
+
+                <li>
+                    <a href="contact.html" aria-current="page">Contact</a>
+                </li>
             </ul>
         </nav>
 
@@ -45,181 +60,522 @@
     <!-- MAIN CONTENT -->
     <main id="main-content" class="contact-main">
 
-    <!-- CONTACT FORM -->
-<section class="contact-form-section" aria-labelledby="contact-form-heading">
+        <!-- CONTACT INTRODUCTION -->
+        <section class="contact-intro" aria-labelledby="page-heading">
 
-    <h1 id="contact-form-heading">Contact Me</h1>
+            <h1 id="page-heading">Contact Me</h1>
 
-    <!-- POST is the best method as it doesn't place submitted form values directly into the URL which GET does. This is important as the contact form collects personal information (names, email addresses, and messages.) -->
-    <form class="contact-form" method="post">
+            <p>
+                Have a creative project in mind, a question about
+                my work, or a potential collaboration?
+                I would love to hear from you!
+            </p>
 
-        <!-- NAME -->
-        <div class="form-group">
-            <label for="name">Your name</label>
-            <input 
-                type="text" 
-                id="name" 
-                name="name" 
-                required>
-        </div>
+            <p>
+                I am interested in opportunities involving video
+                production, filmmaking, television broadcasting,
+                digital content creation, and interactive media.
+            </p>
 
-        <!-- EMAIL -->
-        <div class="form-group">
-            <label for="email">Email Address</label>
-            <input 
-                type="email" 
-                id="email" 
-                name="email" 
-                required>
-        </div>
+            <p>
+                If you would like to learn more about my experience
+                before reaching out, feel free to explore
+                <a href="projects.html">my creative media projects</a>
+                or read about
+                <a href="about.html">my educational background and creative interests</a>.
+            </p>
 
-        <!-- SUBJECT -->
-        <div class="form-group">
-            <label for="subject">Subject</label>
-            <select id="subject" name="subject">
-                <option value="">Select a subject</option>
-                <option value="general">General Inquiry</option>
-                <option value="project-inquiry">Project Inquiry</option>
-                <option value="collaboration">Collaboration</option>
-                <option value="other">Other</option>
-            
-            </select>
-        </div>
+        </section>
 
 
-        <!-- MESSAGE -->
-        <div class="form-group">
-            <label for="message">Message</label>
+        <!-- CONTACT FORM -->
+        <section class="contact-form-section" aria-labelledby="form-heading">
 
-            <textarea 
-                id="message" 
-                name="message" 
-                rows="6" 
-                required></textarea>
-        </div>
+            <h2 id="form-heading">Send Me a Message</h2>
 
-        <!-- PREFERRED CONTACT METHOD -->
-        <fieldset class="contact-preference">
-            <legend>Preferred Contact Method</legend>
+            <p id="form-instructions">
+                Please complete the form below.
+                Fields marked with an asterisk (*) are required.
+            </p>
 
-            <div>
-                <input
-                    type="radio"
-                    id="contact-email"
-                    name="contact-method"
-                    value="email">
-                <label for="contact-email">Email</label>
+            <p id="form-notice">
+                This contact form is currently a demonstration
+                for an academic portfolio and does not send messages.
+            </p>
+
+            <!-- Reminder: "The POST method is included for future server-side processing.
+                 A working form endpoint must be configured before this
+                 form can receive and process messages." -->
+
+            <form method="post" aria-describedby="form-instructions form-notice">
+
+
+                <!-- FULL NAME -->
+                <div class="form-group">
+
+                    <label for="full-name">Full Name *</label>
+
+                    <input
+                        type="text"
+                        id="full-name"
+                        name="full-name"
+                        autocomplete="name"
+                        required>
+
+                </div>
+
+
+                <!-- EMAIL ADDRESS -->
+                <div class="form-group">
+
+                    <label for="email">Email Address *</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        autocomplete="email"
+                        required>
+
+                </div>
+
+
+                <!-- PHONE NUMBER -->
+                <div class="form-group">
+
+                    <label for="phone">Phone Number (Optional)</label>
+
+                    <input
+                        type="tel"
+                        id="phone"
+                        name="phone"
+                        autocomplete="tel">
+
+                </div>
+
+
+                <!-- SUBJECT -->
+                <div class="form-group">
+
+                    <label for="subject">Subject *</label>
+
+                    <select id="subject" name="subject" required>
+
+                        <option value="" selected disabled>
+                            Select a subject
+                        </option>
+
+                        <option value="video-film">
+                            Video &amp; Film Production
+                        </option>
+
+                        <option value="tv-broadcasting">
+                            TV &amp; Broadcasting
+                        </option>
+
+                        <option value="digital-social-media">
+                            Digital &amp; Social Media
+                        </option>
+
+                        <option value="interactive-media">
+                            Interactive Media &amp; Design
+                        </option>
+
+                        <option value="employment">
+                            Employment Opportunity
+                        </option>
+
+                        <option value="collaboration">
+                            Creative Collaboration
+                        </option>
+
+                        <option value="other">
+                            Other Inquiry
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- MESSAGE -->
+                <div class="form-group">
+
+                    <label for="message">Your Message *</label>
+
+                    <textarea
+                        id="message"
+                        name="message"
+                        rows="7"
+                        required></textarea>
+
+                </div>
+
+
+                <!-- PREFERRED CONTACT METHOD -->
+                <fieldset class="contact-preference">
+
+                    <legend>Preferred Contact Method *</legend>
+
+                    <p id="contact-method-help">
+                        Please provide your phone number above if
+                        you prefer to be contacted by phone.
+                    </p>
+
+                    <div class="radio-option">
+
+                        <input
+                            type="radio"
+                            id="contact-email"
+                            name="preferred-contact"
+                            value="email"
+                            aria-describedby="contact-method-help"
+                            required>
+
+                        <label for="contact-email">Email</label>
+
+                    </div>
+
+                    <div class="radio-option">
+
+                        <input
+                            type="radio"
+                            id="contact-phone"
+                            name="preferred-contact"
+                            value="phone"
+                            aria-describedby="contact-method-help">
+
+                        <label for="contact-phone">Phone</label>
+
+                    </div>
+
+                </fieldset>
+
+
+                <!-- SUBMIT BUTTON -->
+                <button type="submit" disabled>
+                    Send Message
+                </button>
+
+                <!-- Remove the disabled attribute after connecting
+                     the form to a working server-side endpoint. -->
+
+            </form>
+
+        </section>
+
+
+        <!-- PROJECT INQUIRY TABLE -->
+        <section class="inquiry-section" aria-labelledby="inquiry-heading">
+
+            <h2 id="inquiry-heading">Project Inquiries</h2>
+
+            <p>
+                The following table provides an overview of the
+                different types of creative projects and
+                collaborations you can contact me about.
+            </p>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <caption>
+                        Creative Project Inquiry Guide
+                    </caption>
+
+                    <thead>
+                        <tr>
+                            <th scope="col">Project Category</th>
+                            <th scope="col">Examples</th>
+                            <th scope="col">Portfolio</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <th scope="row">TV &amp; Broadcasting</th>
+                            <td>
+                                Television production, interviews,
+                                and streaming video
+                            </td>
+                            <td>
+                                <a href="tv-broadcasting.html">
+                                    View Broadcasting Projects
+                                </a>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <th scope="row">Video &amp; Film</th>
+                            <td>
+                                Short films, documentaries,
+                                videography, and editing
+                            </td>
+                            <td>
+                                <a href="video-film.html">
+                                    View Video &amp; Film Projects
+                                </a>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <th scope="row">Digital &amp; Social Media</th>
+                            <td>
+                                Promotional videos, instructional
+                                content, and lifestyle videos
+                            </td>
+                            <td>
+                                <a href="digital-social-media.html">
+                                    View Digital Media Projects
+                                </a>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <th scope="row">Interactive Media</th>
+                            <td>
+                                Website design, branding,
+                                typography, and digital design
+                            </td>
+                            <td>
+                                <a href="interactive-media.html">
+                                    View Interactive Media Projects
+                                </a>
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                    <tfoot>
+                        <tr>
+                            <td colspan="3">
+                                Other creative collaborations and
+                                professional inquiries are also welcome.
+                            </td>
+                        </tr>
+                    </tfoot>
+
+                </table>
+
             </div>
 
-            <div>
-                <input
-                    type="radio"
-                    id="contact-phone"
-                    name="contact-method"
-                    value="phone">
-                <label for="contact-phone">Phone</label>
+        </section>
+
+
+        <!-- LOCATION AND RESPONSIVE IFRAME -->
+        <section class="location-section" aria-labelledby="location-heading">
+
+            <h2 id="location-heading">My Location</h2>
+
+            <p>
+                I am based in Ottawa, Ontario, Canada.
+                I am interested in exploring local and remote
+                creative opportunities.
+            </p>
+
+            <!-- Responsive map embedded from OpenStreetMap. -->
+
+            <div class="iframe-wrapper">
+
+                <iframe
+                    src="https://www.openstreetmap.org/export/embed.html?bbox=-75.7600%2C45.3800%2C-75.6200%2C45.4600&amp;layer=mapnik"
+                    title="Interactive map showing Ottawa, Ontario, Canada"
+                    width="800"
+                    height="450"
+                    loading="lazy"
+                    sandbox="allow-scripts"
+                    referrerpolicy="no-referrer">
+                </iframe>
+
             </div>
 
-            <div>
-                <input
-                    type="radio"
-                    id="contact-either"
-                    name="contact-method"
-                    value="either">
-                <label for="contact-either">Either</label>
-            </div>
+            <p>
+                <a href="https://www.openstreetmap.org/#map=12/45.4215/-75.6972">
+                    View a larger map of Ottawa on OpenStreetMap
+                </a>
+            </p>
 
-        </fieldset>
+        </section>
 
-        <!-- SUBMIT BUTTON -->
-        <button type="submit">Send Message</button>
 
-    </form>
-</section>
+        <!-- FREQUENTLY ASKED QUESTIONS -->
+        <section class="faq-section" aria-labelledby="faq-heading">
 
-<!-- CONTACT INQUIRY GUIDE -->
-<section class="inquiry-guide" aria-labelledby="inquiry-guide-heading">
+            <h2 id="faq-heading">Frequently Asked Questions</h2>
 
-    <h2 id="inquiry-guide-heading">Contact Inquiry Guide</h2>
+            <p>
+                Find answers to common questions about my creative
+                experience, projects, and collaboration opportunities.
+            </p>
 
-    <div class="contact-table-wrapper">
-        <table class="inquiry-table">
-        <!-- TABLE CAPTION -->
-        <caption>Examples of inquiries and information visitors can include</caption>
 
-        <!-- TABLE HEADER -->
-        <thead>
-            <tr>
-                <th scope="col">Inquiry Type</th>
-                <th scope="col">Examples</th>
-                <th scope="col">Suggested Information</th>
-            </tr>
-        </thead>
+            <!-- FAQ ONE: OPEN BY DEFAULT -->
+            <details open>
 
-        <!-- TABLE BODY -->
-        <tbody>
-            <tr>
-                <th scope="row">General Inquiry</th>
-                <td data-label="Examples">Questions about my work, experience, or portfolio</td>
-                <td data-label="Suggested Information">A brief explanation of what you would like to know</td>
-            </tr>
+                <summary>
+                    What types of projects do you work on?
+                </summary>
 
-            <tr>
-                <th scope="row">Project Inquiry</th>
-                <td data-label="Examples">Video production, broadcasting, or multimedia projects</td>
-                <td data-label="Suggested Information">Project goals, requirements, and timeline</td>
-            </tr>
+                <p>
+                    My experience includes television broadcasting,
+                    short films, documentaries, interviews,
+                    promotional videos, digital content creation,
+                    branding, and website design.
+                </p>
 
-            <tr>
-                <th scope="row">Collaboration</th>
-                <td data-label="Examples">Creative partnerships or joint projects</td>
-                <td data-label="Suggested Information">Collaboration ideas and interests</td>
-            </tr>
+                <p>
+                    You can explore
+                    <a href="projects.html">all four project categories in my portfolio</a>
+                    to learn more about my creative experience.
+                </p>
 
-            <tr>
-                <th scope="row">Other</th>
-                <td data-label="Examples">Any inquiry that does not fit the categories above</td>
-                <td data-label="Suggested Information">A brief explanation of your inquiry</td>
-            </tr>
 
-        </tbody>
-        <tfoot>
-                    <tr>
-                        <td colspan="3">
-                            Please provide as much relevant information
-                            as possible so I can better understand your inquiry.
-                        </td>
-                    </tr>
-                </tfoot>
+                <!-- NESTED FOLLOW-UP QUESTION -->
+                <details>
 
-            </table>
-    </div>
+                    <summary>
+                        What is your strongest area of expertise?
+                    </summary>
+
+                    <p>
+                        Video and film are my strongest areas.
+                        I am particularly interested in video
+                        editing, videography, filmmaking,
+                        and visual storytelling.
+                    </p>
+
+                    <p>
+                        Discover more about my experience on my
+                        <a href="video-film.html">Video &amp; Film projects page</a>.
+                    </p>
+
+                </details>
+
+            </details>
+
+
+            <!-- FAQ TWO -->
+            <details>
+
+                <summary>
+                    Are you open to creative collaborations?
+                </summary>
+
+                <p>
+                    Yes! I am interested in opportunities to
+                    collaborate with other creatives and
+                    professionals on media production,
+                    digital content, and design projects.
+                </p>
+
+            </details>
+
+
+            <!-- FAQ THREE -->
+            <details>
+
+                <summary>
+                    What is your educational background?
+                </summary>
+
+                <p>
+                    I am a graduate of the TV Broadcasting
+                    and Streaming Video program at Algonquin
+                    College and am currently studying
+                    Interactive Media Management.
+                </p>
+
+                <p>
+                    Visit my
+                    <a href="about.html">About Me page to learn more about my education</a>
+                    and creative background.
+                </p>
+
+            </details>
+
+
+            <!-- FAQ FOUR -->
+            <details>
+
+                <summary>
+                    What information should I include in a project inquiry?
+                </summary>
+
+                <p>
+                    It is helpful to include a brief description
+                    of your project, its goals, the type of creative
+                    work you are looking for, and any relevant
+                    deadlines or requirements.
+                </p>
+
+                <p>
+                    Providing this information helps establish
+                    a clearer understanding of the project
+                    and its potential requirements.
+                </p>
+
+            </details>
+
+
+            <!-- FAQ FIVE -->
+            <details>
+
+                <summary>
+                    Are you interested in remote opportunities?
+                </summary>
+
+                <p>
+                    I am interested in exploring both local
+                    and remote opportunities, depending on
+                    the nature and requirements of the project.
+                </p>
+
+            </details>
+
+        </section>
+
+
+        <!-- CLOSING SECTION -->
+        <section class="contact-closing" aria-labelledby="closing-heading">
+
+            <h2 id="closing-heading">Thank You for Visiting!</h2>
+
+            <p>
+                Thank you for taking the time to explore my
+                portfolio and learn more about my creative work.
+                I look forward to connecting and discovering
+                new opportunities.
+            </p>
+
+            <a href="projects.html">Explore My Portfolio</a>
 
         </section>
 
     </main>
 
+
     <!-- FOOTER -->
     <footer class="site-footer">
 
-        <!-- Footer navigation -->
+        <!-- FOOTER NAVIGATION -->
         <nav class="footer-navigation" aria-label="Footer navigation">
             <ul>
                 <li><a href="index.html">Home</a></li>
                 <li><a href="about.html">About Me</a></li>
                 <li><a href="projects.html">Projects</a></li>
-                <li><a href="tv-broadcasting.html">TV & Broadcasting</a></li>
-                <li><a href="video-film.html">Video & Film</a></li>
-                <li><a href="digital-social-media.html">Digital & Social Media</a></li>
+                <li><a href="tv-broadcasting.html">TV &amp; Broadcasting</a></li>
+                <li><a href="video-film.html">Video &amp; Film</a></li>
+                <li><a href="digital-social-media.html">Digital &amp; Social Media</a></li>
                 <li><a href="interactive-media.html">Interactive Media</a></li>
                 <li><a href="contact.html" aria-current="page">Contact</a></li>
             </ul>
-
         </nav>
 
 
-        <!-- Social media links -->
-        <section class="footer-social" aria-label="Social media links">
+        <!-- SOCIAL MEDIA LINKS -->
+       <section class="footer-social" aria-label="Social media links">
             <p>Connect with me:</p>
             <!-- LinkedIn -->
              <a href="https://www.fake-example.com">Fake LinkedIn</a>
@@ -227,8 +583,10 @@
              <a href="https://www.fake-example.com">Fake Instagram</a>
         </section>
 
-
-        <p class="footer-copyright">&copy; 2026 Daphnee Perron. All rights reserved.</p>
+        <!-- COPYRIGHT INFORMATION -->
+        <p class="footer-copyright">
+            &copy; 2026 Daphnee Perron. All rights reserved.
+        </p>
 
     </footer>
 
